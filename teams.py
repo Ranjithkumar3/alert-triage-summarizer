@@ -17,10 +17,15 @@ def build_card(summary: dict, groups: list[dict], total_alerts: int) -> dict:
         g = by_id.get(item["group_id"])
         if not g:
             continue
-        counts = f"x{g['triggered']}"
-        if g["recovered"]:
-            counts += f", {g['recovered']} recovered"
-        line = f"**[{g['severity']}] {g['service']}** ({g['env']}) {counts}: {item['why_it_matters']}"
+        if g["triggered"] == 0:
+            counts = "recovered" + (f" x{g['recovered']}" if g["recovered"] > 1 else "")
+            icon = "\u2705 "
+        else:
+            counts = f"x{g['triggered']}"
+            icon = ""
+            if g["recovered"]:
+                counts += f", {g['recovered']} recovered"
+        line = f"{icon}**[{g['severity']}] {g['service']}** ({g['env']}) {counts}: {item['why_it_matters']}"
         if g["link"]:
             line += f" [open]({g['link']})"
         body.append({"type": "TextBlock", "wrap": True, "spacing": "Small", "text": line})

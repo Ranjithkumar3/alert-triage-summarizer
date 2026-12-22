@@ -14,6 +14,8 @@ Coming from the same monitor, sharing a metric name or threshold, or firing at s
 evidence of a shared cause. If there is no such evidence, return null. When you do give one, state it \
 as a plain sentence; do not start it with "Possibly" or "Possible".
 - Do not mention metric names, monitor internals, event links or timestamps.
+- Do not infer what a service does from its name; describe only what the alert text states (value, threshold, state).
+- If every group has triggered == 0 (everything recovered): make the headline one short line saying so; keep each why_it_matters brief and do not start it with "Recovered"; and set suggested_first_step to say no action is needed and to watch for a re-trigger.
 - Be concise. One sentence per group.
 - Never mention group ids (g1, g2...) anywhere; refer to services by name.
 - In why_it_matters do not repeat the severity or service name; they are shown separately."""
