@@ -54,6 +54,8 @@ async def lifespan(_: FastAPI):
         if os.getenv("RENDER"):  # hosted: refuse to run with the default secret
             raise RuntimeError("Set DD_WEBHOOK_SECRET to a long random value")
         print("[startup] WARNING: using default DD_WEBHOOK_SECRET")
+    if config.TEAMS_WEBHOOK_URL and not config.TEAMS_WEBHOOK_URL.startswith("https://"):
+        print("[startup] WARNING: TEAMS_WEBHOOK_URL does not start with https://")
     threading.Thread(target=_loop, daemon=True).start()
     mode = "heuristic (mock)" if config.MOCK_LLM else config.ANTHROPIC_MODEL
     print(f"[startup] window={config.WINDOW_SECONDS}s summarizer={mode} "

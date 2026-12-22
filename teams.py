@@ -49,6 +49,11 @@ def post_card(card: dict) -> None:
         print("[teams] DRY RUN (no TEAMS_WEBHOOK_URL). Card:")
         print(json.dumps(card, indent=2))
         return
-    r = requests.post(config.TEAMS_WEBHOOK_URL, json=card, timeout=10)
-    r.raise_for_status()
+    try:
+        r = requests.post(config.TEAMS_WEBHOOK_URL, json=card, timeout=10)
+        r.raise_for_status()
+    except requests.RequestException as e:
+        # Do not include str(e): it contains the full webhook URL (and its signature).
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        raise RuntimeError(f"Teams post failed ({type(e).__name__}, status={status})") from None
     print(f"[teams] posted, status {r.status_code}")
