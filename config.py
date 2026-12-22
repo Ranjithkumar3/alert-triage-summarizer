@@ -1,0 +1,12 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TEAMS_WEBHOOK_URL = os.getenv("TEAMS_WEBHOOK_URL", "").strip()
+DD_WEBHOOK_SECRET = os.getenv("DD_WEBHOOK_SECRET", "change-me")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-6")
+MOCK_LLM = os.getenv("MOCK_LLM", "0") == "1" or not ANTHROPIC_API_KEY
+WINDOW_SECONDS = int(os.getenv("WINDOW_SECONDS", "20"))
+MAX_GROUPS = int(os.getenv("MAX_GROUPS", "30"))

@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: poc-chaos-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  metrics:
+    tags:
+      env: prod
+  datadog:
+    metrics:
+      export:
+        # Off by default so the service runs without a Datadog account.
+        enabled: ${DD_METRICS_ENABLED:false}
+        api-key: ${DD_API_KEY:}
+        # Match your Datadog site: https://api.datadoghq.com, https://api.datadoghq.eu,
+        # https://api.us3.datadoghq.com, https://api.us5.datadoghq.com, https://api.ap1.datadoghq.com
+        uri: ${DD_URI:https://api.datadoghq.com}
+        step: 15s
+
+poc:
+  # Python receiver (used by the offline /simulate endpoints)
+  receiver-base-url: ${RECEIVER_BASE_URL:http://localhost:8000}
+  webhook-secret: ${DD_WEBHOOK_SECRET:change-me}
+  # "Services" this one app pretends to be. Each gets its own poc.error_rate gauge.
+  services: checkout-api,payments-service,orders-db,order-worker,log-archiver
