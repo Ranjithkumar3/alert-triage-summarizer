@@ -1,4 +1,4 @@
-"""LLM summarizer with a heuristic fallback so the POC runs without an API key."""
+"""LLM summarizer with a heuristic fallback so it runs without an API key."""
 import json
 import config
 
@@ -8,8 +8,12 @@ time window. Counts are already computed; do not recompute them.
 Rules:
 - Use only information present in the alerts. Never invent causes, metrics or services.
 - Order groups by what the on-call engineer should look at first (severity, blast radius).
-- possible_common_cause: only if several groups plausibly share one upstream cause based on \
-the alert text. Otherwise null.
+- possible_common_cause: only if the alert text itself names a shared dependency or resource \
+(for example the same database, queue or upstream service appearing in several descriptions). \
+Coming from the same monitor, sharing a metric name or threshold, or firing at similar times is NOT \
+evidence of a shared cause. If there is no such evidence, return null. When you do give one, state it \
+as a plain sentence; do not start it with "Possibly" or "Possible".
+- Do not mention metric names, monitor internals, event links or timestamps.
 - Be concise. One sentence per group.
 - Never mention group ids (g1, g2...) anywhere; refer to services by name.
 - In why_it_matters do not repeat the severity or service name; they are shown separately."""
